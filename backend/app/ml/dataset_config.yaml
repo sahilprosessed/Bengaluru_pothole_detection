@@ -1,0 +1,16 @@
+# Pothole Detection Dataset Configuration
+# Download from Kaggle: https://www.kaggle.com/datasets/chitholian/annotated-potholes-dataset
+# Or use: kaggle datasets download -d atikur0786/pothole-detection-yolov8
+
+# After downloading, extract and update paths below:
+
+path: ../../dataset/pothole_dataset  # Root dataset directory
+train: images/train
+val: images/val
+test: images/test  # Optional
+
+# Classes
+nc: 2  # Number of classes
+names:
+  0: Pothole
+  1: Crack

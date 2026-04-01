@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - ./backend/annotated:/app/annotated
+    environment:
+      - DATABASE_URL=sqlite:///./pothole_detection.db
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # Uncomment for PostgreSQL in production:
+  # postgres:
+  #   image: postgres:15
+  #   environment:
+  #     POSTGRES_DB: pothole_detection
+  #     POSTGRES_USER: solapur
+  #     POSTGRES_PASSWORD: smartcity2024
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+
+# volumes:
+#   pgdata:
