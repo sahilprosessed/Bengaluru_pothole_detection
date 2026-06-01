@@ -42,7 +42,7 @@ def test_model_comparison():
     assert r.status_code == 200
     data = r.json()
     assert "models" in data
-    assert len(data["models"]) == 3
+    assert len(data["models"]) == 2
 
 
 def test_model_recommendation():

@@ -318,7 +318,7 @@ def save_comparison_metrics(all_metrics):
 
 def main():
     print("=" * 60)
-    print("  Solapur Pothole Detection — Model Training Pipeline")
+    print("  Bangalore Pothole Detection — Model Training Pipeline")
     print("=" * 60)
 
     # Step 1: Create dataset

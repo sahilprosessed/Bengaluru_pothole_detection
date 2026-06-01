@@ -66,12 +66,20 @@ export default function ReportDetail() {
                     </div>
 
                     <div className="glass-card p-5 space-y-4">
+                        <h3 className="text-sm font-semibold" style={{ color: 'var(--text-secondary)' }}>Reporter</h3>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            {report.reporter_name && <Detail label="Name" value={report.reporter_name} />}
+                            {report.reporter_contact && <Detail label="Contact" value={report.reporter_contact} />}
+                            {report.notes && <Detail label="Note" value={report.notes} />}
+                        </div>
+                    </div>
+
+                    <div className="glass-card p-5 space-y-4">
                         <h3 className="text-sm font-semibold" style={{ color: 'var(--text-secondary)' }}>Repair Info</h3>
                         <div className="grid grid-cols-2 gap-4">
                             <Detail label="Status" value={report.repair_status} />
                             <Detail label="Detected" value={report.detected_at ? new Date(report.detected_at).toLocaleDateString() : '—'} icon={Clock} />
                             {report.repaired_at && <Detail label="Repaired" value={new Date(report.repaired_at).toLocaleDateString()} />}
-                            {report.notes && <Detail label="Notes" value={report.notes} />}
                         </div>
                     </div>
 

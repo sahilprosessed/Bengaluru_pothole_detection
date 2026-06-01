@@ -67,7 +67,7 @@ def export_pdf(
         styles = getSampleStyleSheet()
         elements = []
 
-        elements.append(Paragraph("Solapur Pothole Detection - Damage Report", styles['Title']))
+        elements.append(Paragraph("Bangalore Pothole Detection - Damage Report", styles['Title']))
         elements.append(Spacer(1, 20))
 
         data = [["ID", "Ward", "Type", "Severity", "Confidence", "Priority", "Status"]]

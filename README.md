@@ -1,6 +1,6 @@
-# 🛣️ Solapur AI Pothole Detection System
+# 🛣️ Bangalore AI Pothole Detection System
 
-AI-powered road damage detection system for **Solapur Municipal Corporation**, built for the Smart City initiative. Uses YOLO deep learning models trained on real pothole datasets to detect and classify road damage, enabling data-driven repair prioritization.
+AI-powered road damage detection system for **BBMP (Bangalore)**, built for the Smart City initiative. Uses vision LLMs via OpenRouter to detect and classify road damage, enabling data-driven repair prioritization with geolocation-based reporting.
 
 ![Architecture](https://img.shields.io/badge/Architecture-Modular%20Microservice-blue)
 ![Frontend](https://img.shields.io/badge/Frontend-React%20+%20Tailwind-61DAFB)
@@ -58,10 +58,12 @@ npm run dev
 ```
 Dashboard at: http://localhost:5173
 
-### Docker
+### Docker (deployment)
 ```bash
-docker-compose up --build
+cp .env.docker.example .env   # set OPENAI_API_KEY and SECRET_KEY
+docker compose up --build -d
 ```
+Open http://localhost — nginx serves the UI and proxies `/api` to the backend. See [DEPLOYMENT.md](./DEPLOYMENT.md) for Supabase, volumes, and production notes.
 
 ---
 
@@ -70,7 +72,7 @@ docker-compose up --build
 | Feature | Description |
 |---------|-------------|
 | 🔍 AI Detection | YOLO-based pothole & crack detection with bounding boxes |
-| 📍 Map View | Solapur city map with severity-coded damage markers |
+| 📍 Map View | Bangalore city map with severity-coded damage markers |
 | 📈 Analytics | Ward-wise stats, severity distribution, trends |
 | 🧠 Model Analysis | Compare 3 models with 6 interactive charts |
 | 🛠️ Repair Tracker | Kanban board (Pending → In Progress → Completed) |
@@ -137,4 +139,4 @@ snack_overflow/
 
 ## 📜 License
 
-Built for Solapur Municipal Corporation Smart City Initiative.
+Built for BBMP Bangalore Smart City Initiative.

@@ -12,7 +12,7 @@ export default function StatsCard({ title, value, subtitle, icon: Icon, color = 
     const c = colorMap[color] || colorMap.blue
 
     return (
-        <div className={`glass-card p-5 fade-in fade-in-delay-${delay}`}>
+        <div className={`glass-card p-5 card-3d scroll-reveal scroll-reveal-delay-${delay} interactive-card`}>
             <div className="flex items-start justify-between mb-3">
                 <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: c.bg, border: `1px solid ${c.border}` }}>
                     {Icon && <Icon size={20} style={{ color: c.text }} />}

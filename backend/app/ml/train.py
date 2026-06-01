@@ -119,7 +119,7 @@ def _generate_recommendation(metrics: list) -> dict:
 
 def main():
     print("=" * 60)
-    print("Solapur Pothole Detection — Model Training Pipeline")
+    print("Bangalore Pothole Detection — Model Training Pipeline")
     print("=" * 60)
 
     if not os.path.exists(DATASET_CONFIG):

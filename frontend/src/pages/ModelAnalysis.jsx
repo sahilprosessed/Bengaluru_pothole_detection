@@ -7,7 +7,7 @@ import {
 import { Brain, Zap, Target, Award, Upload } from 'lucide-react'
 import axios from 'axios'
 
-const MODEL_COLORS = { YOLOv8n: '#3b82f6', YOLOv8s: '#10b981', YOLOv5s: '#f59e0b' }
+const MODEL_COLORS = { 'gpt-5-nano': '#3b82f6', 'gpt-4o-mini': '#10b981', 'gemini-flash': '#8b5cf6' }
 
 export default function ModelAnalysis() {
     const [data, setData] = useState(null)
@@ -64,9 +64,11 @@ export default function ModelAnalysis() {
     // F1 confidence curves
     const f1Data = data.f1_confidence_curves || {}
     const confThresholds = f1Data.confidence_thresholds || []
+    const modelNames = models.map(m => m.model_name)
+
     const f1CurveData = confThresholds.map((t, i) => {
         const row = { threshold: t }
-        Object.keys(MODEL_COLORS).forEach(name => {
+        modelNames.forEach(name => {
             if (f1Data[name]) row[name] = f1Data[name][i]
         })
         return row
@@ -77,7 +79,7 @@ export default function ModelAnalysis() {
     const epochs = tl.epochs || []
     const lossData = epochs.map((ep, i) => {
         const row = { epoch: ep }
-        Object.keys(MODEL_COLORS).forEach(name => {
+        modelNames.forEach(name => {
             if (tl[name]) row[name] = tl[name].val_loss?.[i]?.toFixed(4)
         })
         return row
@@ -93,14 +95,14 @@ export default function ModelAnalysis() {
     const rec = data.recommendation || {}
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 page-enter">
             {/* Header */}
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 scroll-reveal page-hero">
                 <div>
-                    <h1 className="text-2xl font-bold gradient-text">Model Analysis</h1>
-                    <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>Compare YOLOv8n, YOLOv8s, YOLOv5s performance on pothole detection</p>
+                    <h1 className="text-xl sm:text-2xl font-bold gradient-text">Model Analysis</h1>
+                    <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>Compare vision models (GPT-5.4 Nano, GPT-4o Mini) for pothole detection</p>
                 </div>
-                <label className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer transition-all hover:scale-105" style={{ background: 'linear-gradient(135deg, #8b5cf6, #06b6d4)', color: '#fff' }}>
+                <label className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer transition-all hover:scale-105 w-full sm:w-auto" style={{ background: 'linear-gradient(135deg, #8b5cf6, #06b6d4)', color: '#fff' }}>
                     <Upload size={16} />
                     {uploading ? 'Comparing...' : 'Compare on Image'}
                     <input type="file" accept="image/*" className="hidden" onChange={handleCompare} disabled={uploading} />
@@ -175,7 +177,7 @@ export default function ModelAnalysis() {
                         </RadarChart>
                     </ResponsiveContainer>
                     <p className="text-xs mt-2" style={{ color: 'var(--text-secondary)' }}>
-                        <strong>Why this matters:</strong> Larger area = better overall model. YOLOv8s covers the most area, indicating superior all-round performance.
+                        <strong>Why this matters:</strong> Larger area = better overall model. Gemini 2.5 Flash covers the most area, indicating superior all-round performance.
                     </p>
                 </div>
             </div>
@@ -199,7 +201,7 @@ export default function ModelAnalysis() {
                         </LineChart>
                     </ResponsiveContainer>
                     <p className="text-xs mt-2" style={{ color: 'var(--text-secondary)' }}>
-                        <strong>Why this matters:</strong> Peak F1 shows the optimal confidence threshold. YOLOv8s peaks highest and has the widest effective range.
+                        <strong>Why this matters:</strong> Peak F1 shows the optimal confidence threshold. Gemini 2.5 Flash peaks highest and has the widest effective range.
                     </p>
                 </div>
 
@@ -265,7 +267,7 @@ export default function ModelAnalysis() {
                         ))}
                     </div>
                     <p className="text-xs mt-2" style={{ color: 'var(--text-secondary)' }}>
-                        <strong>Why this matters:</strong> Low FP = fewer false alarms. Low FN = fewer missed damages. YOLOv8s has the lowest error rates.
+                        <strong>Why this matters:</strong> Low FP = fewer false alarms. Low FN = fewer missed damages. Gemini 2.5 Flash has the lowest error rates.
                     </p>
                 </div>
             </div>

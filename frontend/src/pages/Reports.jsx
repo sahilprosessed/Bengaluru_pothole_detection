@@ -19,10 +19,10 @@ export default function Reports() {
     }, [wardFilter, severityFilter, statusFilter])
 
     return (
-        <div className="space-y-4">
-            <div className="flex items-center justify-between">
+        <div className="space-y-4 page-enter">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 scroll-reveal page-hero">
                 <div>
-                    <h1 className="text-2xl font-bold gradient-text">Damage Reports</h1>
+                    <h1 className="text-xl sm:text-2xl font-bold gradient-text">Damage Reports</h1>
                     <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>{reports.length} reports found</p>
                 </div>
                 <div className="flex gap-2">
@@ -57,6 +57,7 @@ export default function Reports() {
 
             {/* Table */}
             <div className="glass-card overflow-hidden">
+                <div className="table-scroll">
                 <table className="w-full text-sm">
                     <thead>
                         <tr style={{ background: 'rgba(59,130,246,0.08)' }}>
@@ -89,6 +90,7 @@ export default function Reports() {
                         ))}
                     </tbody>
                 </table>
+                </div>
                 {reports.length === 0 && (
                     <div className="text-center py-12" style={{ color: 'var(--text-secondary)' }}>
                         <p className="text-sm">No reports found. Upload an image to detect road damage.</p>

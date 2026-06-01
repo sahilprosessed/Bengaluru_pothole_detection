@@ -1,0 +1,14 @@
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.env
+.env.*
+!.env.example
+pothole_detection.db
+*.db
+uploads/*
+annotated/*
+tests
+.git

@@ -26,13 +26,13 @@ export default function Repairs() {
     }
 
     return (
-        <div className="space-y-6">
-            <div>
-                <h1 className="text-2xl font-bold gradient-text">Repair Tracker</h1>
+        <div className="space-y-6 page-enter">
+            <div className="scroll-reveal page-hero">
+                <h1 className="text-xl sm:text-2xl font-bold gradient-text">Repair Tracker</h1>
                 <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>Track and manage repair status for detected damages</p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 scroll-reveal">
                 {statusConfig.map(({ key, icon: Icon, color, bg }) => {
                     const column = queue.find(q => q.status === key) || { count: 0, reports: [] }
                     return (

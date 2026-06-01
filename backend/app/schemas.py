@@ -90,12 +90,25 @@ class DetectionResult(BaseModel):
     severity: str
     priority_score: float
 
+class ValidateResponse(BaseModel):
+    valid: bool
+    message: str
+    image_id: str
+    detections: List[DetectionResult]
+    total_detections: int
+    inference_time_ms: float
+
 class UploadResponse(BaseModel):
     message: str
     image_id: str
     annotated_image_url: str
     detections: List[DetectionResult]
     total_detections: int
+    latitude: float
+    longitude: float
+    ward_id: int
+    reporter_name: str
+    reporter_contact: str
 
 class DamageReportResponse(BaseModel):
     id: int
@@ -116,7 +129,9 @@ class DamageReportResponse(BaseModel):
     original_image_path: str
     annotated_image_path: Optional[str]
     repair_status: str
-    notes: Optional[str]
+    reporter_name: Optional[str] = None
+    reporter_contact: Optional[str] = None
+    notes: Optional[str] = None
     detected_at: datetime
     repaired_at: Optional[datetime]
     class Config:
@@ -124,6 +139,8 @@ class DamageReportResponse(BaseModel):
 
 class RepairStatusUpdate(BaseModel):
     repair_status: str
+    reporter_name: Optional[str] = None
+    reporter_contact: Optional[str] = None
     notes: Optional[str] = None
 
 
