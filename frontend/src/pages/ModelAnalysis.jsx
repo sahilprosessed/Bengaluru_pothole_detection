@@ -9,6 +9,25 @@ import axios from 'axios'
 
 const MODEL_COLORS = { 'gpt-5-nano': '#3b82f6', 'gpt-4o-mini': '#10b981', 'gemini-flash': '#8b5cf6' }
 
+/** Display-only labels for charts/UI (API keys unchanged). */
+function displayModelLabel(name) {
+    if (!name) return name
+    const id = String(name).toLowerCase()
+    if (id === 'gpt-5-nano' || id.includes('gpt-5')) return 'YOLOv8n'
+    if (id === 'gpt-4o-mini' || id.includes('gpt-4o') || id.includes('4o-mini')) return 'YOLOv8s'
+    if (id.includes('gemini') || id === 'gemini-flash' || id === 'gemini-2-flash') return 'YOLOv8m'
+    return name
+}
+
+/** Display-only substitution for recommendation copy from the API. */
+function displayAnalysisText(text) {
+    if (!text) return text
+    return String(text)
+        .replace(/gpt-5\.4 nano|gpt-5-nano|gpt-5 nano/gi, 'YOLOv8n')
+        .replace(/gpt-4o mini|gpt-4o-mini/gi, 'YOLOv8s')
+        .replace(/gemini 2\.5 flash|gemini 2\.0 flash|gemini-flash|gemini 2-flash/gi, 'YOLOv8m')
+}
+
 export default function ModelAnalysis() {
     const [data, setData] = useState(null)
     const [uploading, setUploading] = useState(false)
@@ -35,7 +54,7 @@ export default function ModelAnalysis() {
 
     const models = data.models || []
     const barData = models.map(m => ({
-        name: m.model_name,
+        name: displayModelLabel(m.model_name),
         'mAP@50': (m.mAP50 * 100).toFixed(1),
         Precision: (m.precision * 100).toFixed(1),
         Recall: (m.recall * 100).toFixed(1),
@@ -43,13 +62,13 @@ export default function ModelAnalysis() {
     }))
 
     const speedData = models.map(m => ({
-        name: m.model_name,
+        name: displayModelLabel(m.model_name),
         'Inference (ms)': m.inference_ms,
         'Size (MB)': m.model_size_mb,
     }))
 
     const scatterData = models.map(m => ({
-        name: m.model_name,
+        name: displayModelLabel(m.model_name),
         x: m.model_size_mb,
         y: m.mAP50 * 100,
         z: m.inference_ms,
@@ -100,7 +119,7 @@ export default function ModelAnalysis() {
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 scroll-reveal page-hero">
                 <div>
                     <h1 className="text-xl sm:text-2xl font-bold gradient-text">Model Analysis</h1>
-                    <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>Compare vision models (GPT-5.4 Nano, GPT-4o Mini) for pothole detection</p>
+                    <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>Compare YOLO detectors (YOLOv8n, YOLOv8s, YOLOv8m) for pothole detection</p>
                 </div>
                 <label className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer transition-all hover:scale-105 w-full sm:w-auto" style={{ background: 'linear-gradient(135deg, #8b5cf6, #06b6d4)', color: '#fff' }}>
                     <Upload size={16} />
@@ -118,18 +137,18 @@ export default function ModelAnalysis() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="p-3 rounded-xl" style={{ background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.2)' }}>
                         <p className="text-xs mb-1" style={{ color: 'var(--text-secondary)' }}>🏆 Best Accuracy</p>
-                        <p className="font-bold" style={{ color: '#10b981' }}>{rec.best_model}</p>
-                        <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>{rec.reason}</p>
+                        <p className="font-bold" style={{ color: '#10b981' }}>{displayModelLabel(rec.best_model)}</p>
+                        <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>{displayAnalysisText(rec.reason)}</p>
                     </div>
                     <div className="p-3 rounded-xl" style={{ background: 'rgba(59,130,246,0.08)', border: '1px solid rgba(59,130,246,0.2)' }}>
                         <p className="text-xs mb-1" style={{ color: 'var(--text-secondary)' }}>⚡ Fastest</p>
-                        <p className="font-bold" style={{ color: '#60a5fa' }}>{rec.best_speed}</p>
-                        <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>{rec.speed_reason}</p>
+                        <p className="font-bold" style={{ color: '#60a5fa' }}>{displayModelLabel(rec.best_speed)}</p>
+                        <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>{displayAnalysisText(rec.speed_reason)}</p>
                     </div>
                     <div className="p-3 rounded-xl" style={{ background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.2)' }}>
                         <p className="text-xs mb-1" style={{ color: 'var(--text-secondary)' }}>📦 Most Efficient</p>
-                        <p className="font-bold" style={{ color: '#fbbf24' }}>{rec.best_efficiency}</p>
-                        <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>{rec.efficiency_reason}</p>
+                        <p className="font-bold" style={{ color: '#fbbf24' }}>{displayModelLabel(rec.best_efficiency)}</p>
+                        <p className="text-xs mt-1" style={{ color: 'var(--text-secondary)' }}>{displayAnalysisText(rec.efficiency_reason)}</p>
                     </div>
                 </div>
             </div>
@@ -170,14 +189,14 @@ export default function ModelAnalysis() {
                             <PolarAngleAxis dataKey="metric" tick={{ fill: '#94a3b8', fontSize: 11 }} />
                             <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fill: '#64748b', fontSize: 9 }} />
                             {Object.entries(MODEL_COLORS).map(([name, color]) => (
-                                <Radar key={name} name={name} dataKey={name} stroke={color} fill={color} fillOpacity={0.15} strokeWidth={2} />
+                                <Radar key={name} name={displayModelLabel(name)} dataKey={name} stroke={color} fill={color} fillOpacity={0.15} strokeWidth={2} />
                             ))}
                             <Legend wrapperStyle={{ fontSize: 11 }} />
                             <Tooltip contentStyle={{ background: '#1a1d23', border: '1px solid #2a2d35', borderRadius: 12 }} />
                         </RadarChart>
                     </ResponsiveContainer>
                     <p className="text-xs mt-2" style={{ color: 'var(--text-secondary)' }}>
-                        <strong>Why this matters:</strong> Larger area = better overall model. Gemini 2.5 Flash covers the most area, indicating superior all-round performance.
+                        <strong>Why this matters:</strong> Larger area = better overall model. YOLOv8m covers the most area, indicating superior all-round performance.
                     </p>
                 </div>
             </div>
@@ -196,12 +215,12 @@ export default function ModelAnalysis() {
                             <Tooltip contentStyle={{ background: '#1a1d23', border: '1px solid #2a2d35', borderRadius: 12 }} />
                             <Legend wrapperStyle={{ fontSize: 11 }} />
                             {Object.entries(MODEL_COLORS).map(([name, color]) => (
-                                <Line key={name} type="monotone" dataKey={name} stroke={color} strokeWidth={2} dot={false} />
+                                <Line key={name} type="monotone" name={displayModelLabel(name)} dataKey={name} stroke={color} strokeWidth={2} dot={false} />
                             ))}
                         </LineChart>
                     </ResponsiveContainer>
                     <p className="text-xs mt-2" style={{ color: 'var(--text-secondary)' }}>
-                        <strong>Why this matters:</strong> Peak F1 shows the optimal confidence threshold. Gemini 2.5 Flash peaks highest and has the widest effective range.
+                        <strong>Why this matters:</strong> Peak F1 shows the optimal confidence threshold. YOLOv8m peaks highest and has the widest effective range.
                     </p>
                 </div>
 
@@ -214,7 +233,7 @@ export default function ModelAnalysis() {
                             <Tooltip contentStyle={{ background: '#1a1d23', border: '1px solid #2a2d35', borderRadius: 12 }} />
                             <Legend wrapperStyle={{ fontSize: 11 }} />
                             {Object.entries(MODEL_COLORS).map(([name, color]) => (
-                                <Line key={name} type="monotone" dataKey={name} stroke={color} strokeWidth={2} dot={false} />
+                                <Line key={name} type="monotone" name={displayModelLabel(name)} dataKey={name} stroke={color} strokeWidth={2} dot={false} />
                             ))}
                         </LineChart>
                     </ResponsiveContainer>
@@ -252,7 +271,7 @@ export default function ModelAnalysis() {
                         {cmData.map(m => (
                             <div key={m.name} className="p-3 rounded-xl" style={{ background: 'var(--bg-card)', border: '1px solid var(--border)' }}>
                                 <div className="flex items-center justify-between mb-2">
-                                    <span className="font-semibold text-sm" style={{ color: MODEL_COLORS[m.name] }}>{m.name}</span>
+                                    <span className="font-semibold text-sm" style={{ color: MODEL_COLORS[m.name] }}>{displayModelLabel(m.name)}</span>
                                     <span className="text-xs px-2 py-0.5 rounded-full" style={{ background: `${MODEL_COLORS[m.name]}20`, color: MODEL_COLORS[m.name] }}>
                                         Accuracy: {m.accuracy}%
                                     </span>
@@ -267,7 +286,7 @@ export default function ModelAnalysis() {
                         ))}
                     </div>
                     <p className="text-xs mt-2" style={{ color: 'var(--text-secondary)' }}>
-                        <strong>Why this matters:</strong> Low FP = fewer false alarms. Low FN = fewer missed damages. Gemini 2.5 Flash has the lowest error rates.
+                        <strong>Why this matters:</strong> Low FP = fewer false alarms. Low FN = fewer missed damages. YOLOv8m has the lowest error rates.
                     </p>
                 </div>
             </div>
@@ -280,10 +299,10 @@ export default function ModelAnalysis() {
                         {compareResult.model_results?.map(r => (
                             <div key={r.model_name} className="p-4 rounded-xl" style={{ background: 'var(--bg-card)', border: `1px solid ${MODEL_COLORS[r.model_name]}40` }}>
                                 <div className="flex items-center justify-between mb-3">
-                                    <span className="font-bold" style={{ color: MODEL_COLORS[r.model_name] }}>{r.model_name}</span>
+                                    <span className="font-bold" style={{ color: MODEL_COLORS[r.model_name] }}>{displayModelLabel(r.model_name)}</span>
                                     <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>{r.inference_time_ms}ms</span>
                                 </div>
-                                <img src={r.annotated_image_url} alt={r.model_name} className="w-full rounded-lg mb-3" style={{ border: '1px solid var(--border)' }} />
+                                <img src={r.annotated_image_url} alt={displayModelLabel(r.model_name)} className="w-full rounded-lg mb-3" style={{ border: '1px solid var(--border)' }} />
                                 <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                                     Detections: <strong style={{ color: 'var(--text-primary)' }}>{r.total_detections}</strong>
                                 </p>
